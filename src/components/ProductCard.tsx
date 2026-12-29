@@ -69,8 +69,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, isOwned, onRe
             <button
               type="button"
               onClick={handleDownload}
-              aria-label={`${t('Baixar', 'Download')} ${product.title}`}
-              title={t("Baixar", "Download")}
+              aria-label={`${t("Abrir PDF em nova guia", "Open PDF in new tab")} ${product.title}`}
+              title={t("Abrir PDF em nova guia", "Open PDF in new tab")}
               className="am-btn-ghost h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-[10px] text-[#2F5468] cursor-pointer"
             >
               <Download className="h-4 w-4" strokeWidth={1.8} />

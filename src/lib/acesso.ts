@@ -168,10 +168,19 @@ export async function linksPaginas(productId: string, pages: number[]): Promise<
   return r.pages || {};
 }
 
-/** Abre o PDF do produto (link assinado de 60s). */
+/** Abre o PDF do produto numa nova guia (o leitor de PDF do navegador já tem baixar e imprimir). */
 export async function baixarPdf(productId: string): Promise<void> {
-  const { url } = await api<{ url: string }>(`/api/pdf?product=${encodeURIComponent(productId)}`);
-  window.location.href = url;
+  // A guia é aberta já no clique (senão o navegador bloqueia como pop-up) e recebe o link quando ele chega
+  const guia = window.open('', '_blank');
+  try {
+    if (guia) guia.document.write('<title>Abrindo o PDF...</title><p style="font:16px sans-serif;padding:24px;color:#2F5468">Abrindo o PDF...</p>');
+    const { url } = await api<{ url: string }>(`/api/pdf?product=${encodeURIComponent(productId)}&mode=view`);
+    if (guia && !guia.closed) guia.location.href = url;
+    else window.location.href = url;
+  } catch (e) {
+    if (guia && !guia.closed) guia.close();
+    throw e;
+  }
 }
 
 // ---------- Admin ----------
