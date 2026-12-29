@@ -33,7 +33,9 @@ function lerItens(body: J): Array<{ id: string; type: string; title: string }> {
     if (Array.isArray(o)) return o.forEach((x) => visitar(x, dentro));
     if (dentro && (o.id || o.code || o.hash) && (o.title || o.name || o.type)) {
       const id = String(o.id ?? o.code ?? o.hash);
-      if (!out.has(id)) out.set(id, { id, type: String(o.type ?? ''), title: String(o.title ?? o.name ?? '') });
+      // Zuptos não manda "type": usa is_order_bump (false = produto principal da venda)
+      const tipo = o.type ?? (o.is_order_bump === true ? 'orderbump' : o.is_order_bump === false ? 'main' : '');
+      if (!out.has(id)) out.set(id, { id, type: String(tipo), title: String(o.title ?? o.name ?? '') });
     }
     for (const [k, v] of Object.entries(o)) visitar(v, dentro || /^(product|products|produto|produtos|items|itens|offer|offers|oferta)$/i.test(k));
   };
@@ -90,7 +92,8 @@ const REGRAS: Array<{ produto: string; teste: (it: { type: string; title: string
   { produto: 'pvs-bump-1', teste: (it) => /higiene|autocuidado/i.test(it.title) },
   { produto: 'pvs-bump-2', teste: (it) => /ampliad/i.test(it.title) },
   { produto: 'pvs-bump-3', teste: (it) => /incentivo extra|quadro.*extra|adesivo/i.test(it.title) },
-  { produto: 'pvs-front', teste: (it) => /^main$/i.test(it.type) },
+  // Principal: tipo main (GG) / is_order_bump false (Zuptos), ou o nome do kit. Fica por último: bumps e upsell são testados antes.
+  { produto: 'pvs-front', teste: (it) => /^main$/i.test(it.type) || /(primeira vez sozinho|desfralde|uso do banheiro|kit completo)/i.test(it.title) },
 ]
 
 async function vincularPorNome(db: ReturnType<typeof admin>, itens: Array<{ id: string; type: string; title: string }>, jaAchados: string[]) {
