@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FFF9EF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F2F2EC;
+  --color-ink: #2B3A44;
+  --color-ink-muted: #596070;
+  --color-rule: #E4E4DC;
+  --color-navy: #1E3846;
+  --color-accent: #2F79B0;
+  --color-accent-hover: #25658F;
+  --color-accent-soft: #EDF6FB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select {
+    outline-color: var(--color-accent);
+  }
+}
+
+/* Crisp 3D flip utility for flashcards (compositor-only transform) */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
+
+/* Subtle bottom safe-area helper for mobile tab bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* =====================================================================
+   Atlas Medicine UI: painéis em camadas, azul + branco, movimento suave
+   ===================================================================== */
+:root {
+  --am-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --am-blue: #2F79B0;
+  --am-blue-2: #4A9BD4;
+  --am-navy: #2F5468;
+  --am-line: rgba(47, 121, 176, 0.12);
+  --am-shadow: 0 1px 2px rgba(14, 26, 58, 0.05), 0 10px 30px -16px rgba(47, 121, 176, 0.28);
+  --am-shadow-hover: 0 2px 4px rgba(14, 26, 58, 0.06), 0 22px 44px -20px rgba(47, 121, 176, 0.42);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Fundo com lavagem azul bem leve */
+.am-canvas {
+  background-color: #FFF9EF;
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(74, 155, 212, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(47, 121, 176, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Painel padrão */
+.am-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+  border: 1px solid var(--am-line);
+  border-radius: 16px;
+  box-shadow: var(--am-shadow);
+  transition: transform 0.45s var(--am-ease), box-shadow 0.45s var(--am-ease), border-color 0.3s ease;
+}
+.am-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.am-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--am-shadow-hover);
+  border-color: rgba(74, 155, 212, 0.28);
+}
+
+/* Botão principal azul com brilho que passa */
+.am-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, var(--am-blue-2) 0%, var(--am-blue) 100%);
+  box-shadow: 0 8px 20px -10px rgba(47, 121, 176, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.25s var(--am-ease), box-shadow 0.25s var(--am-ease), filter 0.2s ease;
+}
+.am-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.7s var(--am-ease);
+}
+.am-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(47, 121, 176, 0.8); filter: saturate(1.08); }
+.am-btn-primary:hover::after { left: 120%; }
+.am-btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.am-btn-ghost {
+  background: #FFFFFF;
+  border: 1px solid #D8E5EE;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--am-ease), box-shadow 0.25s var(--am-ease);
+}
+.am-btn-ghost:hover { border-color: var(--am-blue-2); color: var(--am-blue); transform: translateY(-1px); box-shadow: 0 8px 18px -12px rgba(47, 121, 176, 0.5); }
+
+/* Bloco de ícone */
+.am-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--am-blue);
+  background: linear-gradient(145deg, #EAF5FC 0%, #E1EFF9 100%);
+  border: 1px solid rgba(74, 155, 212, 0.18);
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+/* Painel escuro do topo (continue studying) */
+.am-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #FFFFFF;
+  background: linear-gradient(120deg, #1E3846 0%, #244353 45%, #2F79B0 100%);
+  box-shadow: 0 24px 60px -30px rgba(14, 26, 58, 0.7);
+  isolation: isolate;
+}
+.am-hero .am-wave {
+  position: absolute;
+  inset: -20% -10% -20% 30%;
+  z-index: -1;
+  opacity: 0.9;
+  animation: am-wave 18s ease-in-out infinite alternate;
+}
+.am-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(600px 300px at 85% 30%, rgba(121, 188, 232, 0.35), transparent 65%);
+  pointer-events: none;
+}
+@keyframes am-wave {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+}
+
+/* Capa flutuando */
+.am-float { animation: am-float 6s ease-in-out infinite; }
+@keyframes am-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+}
+.am-cover-tilt { transition: transform 0.6s var(--am-ease), filter 0.6s var(--am-ease); }
+.group:hover .am-cover-tilt { transform: translateY(-6px) scale(1.035) rotate(-1.2deg); filter: drop-shadow(0 18px 22px rgba(14, 26, 58, 0.28)); }
+
+/* Entrada de página e de cards em cascata */
+.am-page { animation: am-page 0.55s var(--am-ease) both; }
+@keyframes am-page {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.am-rise { animation: am-rise 0.7s var(--am-ease) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+@keyframes am-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.am-pop { animation: am-pop 0.35s var(--am-ease) both; }
+@keyframes am-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.am-fade { animation: am-fade 0.3s ease both; }
+@keyframes am-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Barra de progresso que enche */
+.am-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #79BCE8, #FFFFFF);
+  transform-origin: left;
+  animation: am-grow 1.2s var(--am-ease) both 0.3s;
+}
+@keyframes am-grow { from { transform: scaleX(0); } }
+
+/* Cadeado pulsando */
+.am-pulse { animation: am-pulse 2.4s ease-in-out infinite; }
+@keyframes am-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 155, 212, 0.28); }
+  50% { box-shadow: 0 0 0 10px rgba(74, 155, 212, 0); }
+}
+
+/* Cabeçalho translúcido */
+.am-header {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--am-line);
+}
+.am-nav-indicator {
+  position: absolute;
+  top: 50%;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #EAF5FC, #E2F0FA);
+  border: 1px solid rgba(74, 155, 212, 0.2);
+  transition: left 0.45s var(--am-ease), width 0.45s var(--am-ease), opacity 0.3s ease;
+  z-index: 0;
+}
+
+/* Barra de abas do celular */
+.am-tabbar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--am-line);
+}
+.am-tab-dot { transition: transform 0.35s var(--am-ease), background-color 0.3s ease; }
+
+/* Rolagem horizontal sem barra feia */
+.am-scroll-x { scrollbar-width: none; }
+.am-scroll-x::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .am-page, .am-rise, .am-pop, .am-fade, .am-float, .am-pulse, .am-hero .am-wave, .am-progress > span { animation: none !important; }
+  .am-card, .am-btn-primary, .am-cover-tilt, .am-nav-indicator { transition: none !important; }
+}
+
+/* ===== Leitor em formato de livro ===== */
+.am-folha { transform-style: preserve-3d; z-index: 5; will-change: transform; }
+.am-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.am-verso { transform: rotateY(180deg); }
+.am-luz { background: linear-gradient(90deg, rgba(47,84,104,0) 40%, rgba(47,84,104,0.22)); opacity: 0; animation: am-luz 0.65s ease both; }
+@keyframes am-luz { 50% { opacity: 1; } 100% { opacity: 0; } }
+/* livro aberto: folha da direita vira para a esquerda, e vice-versa */
+.am-vira-frente { animation: am-vira-frente 0.65s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
+@keyframes am-vira-frente { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+.am-vira-tras { animation: am-vira-tras 0.65s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
+@keyframes am-vira-tras { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+/* página única: a página atual sai virando pela esquerda; ao voltar, a anterior entra */
+.am-sai { animation: am-sai 0.65s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
+@keyframes am-sai { from { transform: rotateY(0deg); } to { transform: rotateY(-115deg); opacity: 0.2; } }
+.am-entra { animation: am-entra 0.65s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
+@keyframes am-entra { from { transform: rotateY(-115deg); opacity: 0.2; } to { transform: rotateY(0deg); opacity: 1; } }
+.am-range { accent-color: #2F79B0; height: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .am-vira-frente, .am-vira-tras, .am-sai, .am-entra, .am-luz { animation-duration: 0.01s !important; }
+}

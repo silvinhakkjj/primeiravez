@@ -1,0 +1,6 @@
+{
+  "name": "Decifra USG",
+  "description": "An editorial ultrasound study hub featuring clinical atlas reading plates, image-based quizzes, active-recall flashcards, and a 160-term sonography glossary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

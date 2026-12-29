@@ -1,0 +1,41 @@
+{
+  "brand": "Primeira Vez Sozinho",
+  "tagline": "O mesmo passo a passo em casa e na escola",
+  "comoUsar": [
+    { "titulo": "Abra o kit", "texto": "Leia online aqui no app ou baixe o PDF." },
+    { "titulo": "Imprima em A4", "texto": "Colorido ou preto e branco, pra criança colorir." },
+    { "titulo": "Plastifique", "texto": "Painel e cartões duram o ano todo." },
+    { "titulo": "Use todo dia", "texto": "Mesma história, mesmo painel, em casa e na escola." }
+  ],
+  "products": [
+    {
+      "id": "pvs-kit",
+      "kind": "kit",
+      "title": "Kit Primeira Vez Sozinho",
+      "subtitle": "O kit completo, nas versões menino e menina",
+      "itens": ["História social ilustrada", "Painel passo a passo de 9 etapas", "Quadro de incentivo semanal", "8 cartões de comunicação", "Certificado e cartão de conquista", "Versão colorida e preto e branco"],
+      "flagship": true
+    },
+    {
+      "id": "pvs-guia",
+      "kind": "bonus",
+      "title": "Guia Rápido do Professor",
+      "subtitle": "Bônus 1: como montar o kit em 5 minutos",
+      "itens": ["Rotina completa (20 min)", "Rotina express (5 min)", "Só os cartões (2 min)"]
+    },
+    {
+      "id": "pvs-cartaz",
+      "kind": "bonus",
+      "title": "Cartaz de Rotina do Banheiro",
+      "subtitle": "Bônus 2: os 4 momentos do dia",
+      "itens": ["Antes do lanche", "Depois do recreio", "Antes do parque", "Antes de ir embora"]
+    },
+    {
+      "id": "pvs-checklist",
+      "kind": "bonus",
+      "title": "Checklist de Sinais de Prontidão",
+      "subtitle": "Bônus 3: versão para pais e para professores",
+      "itens": ["Sinais físicos, de comportamento e de comunicação", "Versão para pais", "Versão para professores"]
+    }
+  ]
+}

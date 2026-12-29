@@ -1,0 +1,10 @@
+{
+  "crons": [
+    { "path": "/api/remarketing", "schedule": "0 12 * * *" },
+    { "path": "/api/remarketing", "schedule": "30 17 * * *" },
+    { "path": "/api/remarketing", "schedule": "0 23 * * *" }
+  ],
+  "functions": {
+    "api/remarketing.ts": { "maxDuration": 300 }
+  }
+}
