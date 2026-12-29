@@ -1,6 +1,6 @@
 // Capas dos materiais (webp). Ao trocar uma capa, suba com nome novo (-v2) por causa do cache da Vercel.
 const PRODUCT_COVER_IMAGES: Record<string, string> = {
-  'pvs-kit': '/img/covers/pvs-kit-v1.webp',
+  'pvs-kit': '/img/covers/pvs-kit-v2.webp',
   'pvs-guia': '/img/covers/pvs-guia-v1.webp',
   'pvs-cartaz': '/img/covers/pvs-cartaz-v1.webp',
   'pvs-checklist': '/img/covers/pvs-checklist-v1.webp',
