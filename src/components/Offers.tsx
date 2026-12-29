@@ -126,7 +126,7 @@ export const OfferPopup: React.FC<{ offer: Offer; variante: number; banner?: boo
         </button>
         {banner && (
           <button type="button" onClick={() => onUnlock(offer.id)} className="block w-full cursor-pointer" aria-label={c.botao}>
-            <img src={`/img/email/banner-${offer.id}-v1.jpg`} alt={offer.title} width={1200} height={640} decoding="async" className="block w-full h-auto" />
+            <img src={`/img/email/banner-${offer.id}-v2.jpg`} alt={offer.title} width={1200} height={640} decoding="async" className="block w-full h-auto" />
           </button>
         )}
         <div className={`px-6 pb-6 ${banner ? 'pt-5' : 'pt-7 bg-gradient-to-b from-[#EAF5FC] to-white'}`}>

@@ -1,6 +1,5 @@
 // Textos do remarketing por e-mail: variações por produto, sorteadas em sequência (nunca repete seguido).
 // Regras: sem travessão, sem desconto, prazo ou resultado inventado, sem prometer tempo de desfralde.
-// ATENÇÃO: os textos dos 3 extras (pvs-bump-1..3) são provisórios. Troque quando os bumps tiverem nome e conteúdo.
 import { NOMES } from './produtos.js';
 
 export interface Variante {
@@ -16,27 +15,6 @@ export const PRODUTO_NOME: Record<string, string> = {
   'pvs-bump-2': NOMES['pvs-bump-2'],
   'pvs-bump-3': NOMES['pvs-bump-3'],
 };
-
-const extra = (n: number): Variante[] => [
-  {
-    assunto: `Complete o seu kit com o Extra ${n}`,
-    titulo: `O Extra ${n} ainda não está na sua conta`,
-    texto: [
-      'Texto provisório: descreva aqui o que este material extra entrega e em que momento do desfralde ele ajuda.',
-      'Liberou, aparece na hora no mesmo aplicativo do kit.',
-    ],
-    botao: `Liberar o Extra ${n}`,
-  },
-  {
-    assunto: `Ainda dá tempo de adicionar o Extra ${n}`,
-    titulo: 'Um material a mais para a rotina',
-    texto: [
-      'Texto provisório: segunda variação do e-mail deste extra.',
-      'Fica junto do kit, no mesmo login.',
-    ],
-    botao: 'Quero adicionar',
-  },
-];
 
 export const COPY: Record<string, Variante[]> = {
   'pvs-reforco-casa': [
@@ -77,7 +55,64 @@ export const COPY: Record<string, Variante[]> = {
       botao: 'Adicionar à minha conta',
     },
   ],
-  'pvs-bump-1': extra(1),
-  'pvs-bump-2': extra(2),
-  'pvs-bump-3': extra(3),
+  'pvs-bump-1': [
+    {
+      assunto: 'Depois do banheiro vem a pia',
+      titulo: 'Higiene e Autocuidado, no mesmo estilo do kit',
+      texto: [
+        'Passo a passo ilustrado para a criança vestir e tirar a roupa sozinha e lavar as mãos em 6 passos.',
+        'Mesmas ilustrações e o mesmo formato de painel que ela já conhece do kit.',
+      ],
+      botao: 'Quero Higiene e Autocuidado',
+    },
+    {
+      assunto: 'Ela já vai ao banheiro. E a roupa?',
+      titulo: 'Baixar e subir a roupa também se aprende com passo a passo',
+      texto: [
+        'O Higiene e Autocuidado mostra, em cenas simples, como vestir, tirar a roupa e lavar as mãos.',
+        'É PDF para imprimir e fica no mesmo aplicativo do kit.',
+      ],
+      botao: 'Adicionar à minha conta',
+    },
+  ],
+  'pvs-bump-2': [
+    {
+      assunto: 'Cartões maiores, mais fáceis de usar',
+      titulo: 'Os cartões de comunicação em tamanho maior',
+      texto: [
+        'Os Cartões Ampliados trazem pedidos do dia a dia, como comer, beber, banheiro, dormir e brincar, além de sim e não, em tamanho maior.',
+        'Ficam mais fáceis de ver de longe, pegar e apontar.',
+      ],
+      botao: 'Quero os Cartões Ampliados',
+    },
+    {
+      assunto: 'Para a criança que se comunica apontando',
+      titulo: 'Mais cartões, em tamanho maior',
+      texto: [
+        'Se a criança ainda fala pouco, cartões grandes ajudam a mostrar o que ela quer sem precisar dizer.',
+        'Liberou, aparece na hora junto do kit.',
+      ],
+      botao: 'Adicionar à minha conta',
+    },
+  ],
+  'pvs-bump-3': [
+    {
+      assunto: 'Mais um jeito de comemorar cada conquista',
+      titulo: 'Quadro de Incentivo Extra',
+      texto: [
+        'Mais 2 quadros de incentivo temáticos, um de espaço e um de unicórnio, e uma folha de adesivos de recompensa.',
+        'Para trocar o quadro quando o primeiro encher ou ter um em casa e outro na escola.',
+      ],
+      botao: 'Quero o Quadro Extra',
+    },
+    {
+      assunto: 'O quadro de incentivo encheu?',
+      titulo: 'Dois quadros novos e adesivos para marcar',
+      texto: [
+        'O Quadro de Incentivo Extra traz 2 temas diferentes e adesivos de estrela, medalha, coração e coroa.',
+        'É PDF para imprimir, no mesmo aplicativo do kit.',
+      ],
+      botao: 'Adicionar à minha conta',
+    },
+  ],
 };

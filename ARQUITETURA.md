@@ -1,6 +1,6 @@
 # Arquitetura do app (contexto completo para quem for codar)
 
-> **Este repositório é o app do Primeira Vez Sozinho**, clonado do Atlas Medicine. Diferenças: sem questões, flashcards nem glossário (só materiais em PDF e ofertas). Produtos: `pvs-front` (libera `pvs-kit`, `pvs-guia`, `pvs-cartaz`, `pvs-checklist`), bumps `pvs-bump-1..3` (nome provisório) e upsell `pvs-reforco-casa`. Nomes e ordem do servidor ficam em `api/_lib/produtos.ts`; no app, em `src/data/offers.ts` e `src/data/content.json`. Onde este documento citar ids ou telas do Atlas, vale a lógica, não o nome. Comece por `PRIMEIROS-PASSOS.md`.
+> **Este repositório é o app do Primeira Vez Sozinho**, clonado do Atlas Medicine. Diferenças: sem questões, flashcards nem glossário (só materiais em PDF e ofertas). Produtos: `pvs-front` (libera `pvs-kit`, `pvs-guia`, `pvs-cartaz`, `pvs-checklist`), bumps `pvs-bump-1` Higiene e Autocuidado, `pvs-bump-2` Cartões Ampliados, `pvs-bump-3` Quadro de Incentivo Extra e upsell `pvs-reforco-casa`. Nomes e ordem do servidor ficam em `api/_lib/produtos.ts`; no app, em `src/data/offers.ts` e `src/data/content.json`. Onde este documento citar ids ou telas do Atlas, vale a lógica, não o nome. Comece por `PRIMEIROS-PASSOS.md`.
 
 
 Leia este arquivo inteiro antes de mexer. Ele descreve o app como está hoje (base do Atlas Medicine, copiada para outras ofertas). Complementos: `COMO-REUSAR.md` (passo a passo para uma oferta nova), `FUNIL.md` (funil, plataformas, e-mails), `BACKEND.md` (configuração inicial do Supabase).
@@ -63,7 +63,7 @@ src/
   components/           Header, MobileTabBar, Footer, Offers (cards, LockedOffer, OfferPopup), PdfPageImage, BookCover, AccountModal...
 public/
   brand/                ícones e símbolo
-  img/ofertas/          mockups dos produtos extras (<id>-v1.webp)
+  img/ofertas/          mockups dos produtos extras (<id>-v2.webp)
   img/email/            JPGs dos e-mails e do pop-up diário (banner-<id>-v1.jpg 1200x640, <id>-v1.jpg)
 supabase/
   schema.sql            tabelas base, RLS, admin inicial, bucket pdfs

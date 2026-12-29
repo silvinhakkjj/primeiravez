@@ -93,9 +93,9 @@ create policy "membro ve os proprios acessos" on public.entitlements
 insert into public.app_products (id, title, kind, funnel_step, includes, sort) values
   ('pvs-front', 'Primeira Vez Sozinho (front: kit + 3 bônus)', 'bundle', 'front',
      array['pvs-kit','pvs-guia','pvs-cartaz','pvs-checklist'], 1),
-  ('pvs-bump-1', 'Extra 1 (order bump, nome a definir)', 'pdf', 'bump', '{}', 2),
-  ('pvs-bump-2', 'Extra 2 (order bump, nome a definir)', 'pdf', 'bump', '{}', 3),
-  ('pvs-bump-3', 'Extra 3 (order bump, nome a definir)', 'pdf', 'bump', '{}', 4),
+  ('pvs-bump-1', 'Higiene e Autocuidado (order bump)', 'pdf', 'bump', '{}', 2),
+  ('pvs-bump-2', 'Cartões Ampliados (order bump)', 'pdf', 'bump', '{}', 3),
+  ('pvs-bump-3', 'Quadro de Incentivo Extra (order bump)', 'pdf', 'bump', '{}', 4),
   ('pvs-reforco-casa', 'Reforço para Casa (upsell)', 'pdf', 'upsell', '{}', 5),
   ('pvs-kit', 'Kit Primeira Vez Sozinho (PDF principal)', 'book', 'included', '{}', 11),
   ('pvs-guia', 'Bônus 1: Guia Rápido do Professor', 'book', 'included', '{}', 12),

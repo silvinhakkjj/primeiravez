@@ -87,10 +87,9 @@ export function lerVenda(body: J) {
 // no produto do app (as próximas vendas já casam direto pelo id).
 const REGRAS: Array<{ produto: string; teste: (it: { type: string; title: string }) => boolean }> = [
   { produto: 'pvs-reforco-casa', teste: (it) => /(refor[cç]o|para casa|upsell)/i.test(it.title) },
-  // Bumps: ajuste as palavras quando os nomes forem definidos (ou cadastre os ids no admin > Produtos)
-  { produto: 'pvs-bump-1', teste: (it) => /extra 1|bump 1/i.test(it.title) },
-  { produto: 'pvs-bump-2', teste: (it) => /extra 2|bump 2/i.test(it.title) },
-  { produto: 'pvs-bump-3', teste: (it) => /extra 3|bump 3/i.test(it.title) },
+  { produto: 'pvs-bump-1', teste: (it) => /higiene|autocuidado/i.test(it.title) },
+  { produto: 'pvs-bump-2', teste: (it) => /ampliad/i.test(it.title) },
+  { produto: 'pvs-bump-3', teste: (it) => /incentivo extra|quadro.*extra|adesivo/i.test(it.title) },
   { produto: 'pvs-front', teste: (it) => /^main$/i.test(it.type) },
 ]
 
@@ -118,9 +117,9 @@ async function vincularPorNome(db: ReturnType<typeof admin>, itens: Array<{ id: 
 // qualquer parte do aviso ou pelo nome do produto/oferta.
 const NOMES: Array<[string, RegExp]> = [
   ['pvs-reforco-casa', /(refor[cç]o|para casa|upsell)/i],
-  ['pvs-bump-1', /extra 1|bump 1/i],
-  ['pvs-bump-2', /extra 2|bump 2/i],
-  ['pvs-bump-3', /extra 3|bump 3/i],
+  ['pvs-bump-1', /higiene|autocuidado/i],
+  ['pvs-bump-2', /ampliad/i],
+  ['pvs-bump-3', /incentivo extra|quadro.*extra|adesivo/i],
   ['pvs-front', /(primeira vez sozinho|desfralde|uso do banheiro|front|principal|kit completo)/i],
 ]
 

@@ -46,7 +46,7 @@ export function montarRemarketing(email: string, nome: string | null, produto: s
 <table width="100%" cellpadding="0" cellspacing="0" style="background:${COR.fundo};padding:24px 12px"><tr><td align="center">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid ${COR.borda};border-radius:6px">
 <tr><td style="background:${COR.topo};padding:18px 24px;border-radius:6px 6px 0 0;color:#ffffff;font-size:18px;font-weight:bold">${MARCA}</td></tr>
-<tr><td style="padding:0"><a href="${link}" style="display:block"><img src="${APP_URL}/img/email/banner-${produto}-v1.jpg" width="560" alt="${esc(PRODUTO_NOME[produto] || '')}" style="display:block;width:100%;max-width:560px;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:0"><a href="${link}" style="display:block"><img src="${APP_URL}/img/email/banner-${produto}-v2.jpg" width="560" alt="${esc(PRODUTO_NOME[produto] || '')}" style="display:block;width:100%;max-width:560px;height:auto;border:0"></a></td></tr>
 <tr><td style="padding:26px 24px 6px;color:${COR.texto};font-size:15px;line-height:1.6">
 <p style="margin:0 0 6px;font-size:12px;color:${COR.link};font-weight:bold;letter-spacing:1px;text-transform:uppercase">${esc(PRODUTO_NOME[produto] || '')}</p>
 <p style="margin:0 0 14px;font-size:20px;font-weight:bold;color:${COR.titulo};line-height:1.3">${esc(v.titulo)}</p>

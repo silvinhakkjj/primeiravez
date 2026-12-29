@@ -9,9 +9,9 @@ export const FRONT_ID = 'pvs-front';
 export const NOMES: Record<string, string> = {
   'pvs-front': 'Primeira Vez Sozinho: kit completo + 3 bônus',
   'pvs-reforco-casa': 'Reforço para Casa',
-  'pvs-bump-1': 'Extra 1 (nome a definir)',
-  'pvs-bump-2': 'Extra 2 (nome a definir)',
-  'pvs-bump-3': 'Extra 3 (nome a definir)',
+  'pvs-bump-1': 'Higiene e Autocuidado',
+  'pvs-bump-2': 'Cartões Ampliados',
+  'pvs-bump-3': 'Quadro de Incentivo Extra',
 };
 
 /** Ordem do remarketing e do pop-up diário: começa pelo upsell. */
