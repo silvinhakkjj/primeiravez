@@ -24,6 +24,7 @@ export const LoginView: React.FC<Props> = ({ brand, modoInicial = 'entrar', onPr
   const [modo, setModo] = useState<Modo>(params.get('primeiro') && modoInicial === 'entrar' ? 'primeiro' : modoInicial);
   const [email, setEmail] = useState(params.get('email') || '');
   const [senha, setSenha] = useState('');
+  const [verSenha, setVerSenha] = useState(false);
   const [senha2, setSenha2] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -87,29 +88,37 @@ export const LoginView: React.FC<Props> = ({ brand, modoInicial = 'entrar', onPr
           {modo !== 'nova-senha' && (
             <label className="block">
               <span className="text-[13px] font-medium text-[#2F5468]">{t("E-mail", "Email")}</span>
-              <input className={`${input} mt-1`} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input className={`${input} mt-1`} type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
             </label>
           )}
 
           {modo !== 'esqueci' && (
             <label className="block">
               <span className="text-[13px] font-medium text-[#2F5468]">{modo === 'entrar' ? t("Senha", "Password") : t("Nova senha", "New password")}</span>
-              <input
-                className={`${input} mt-1`}
-                type="password"
-                autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
-                required
-                minLength={modo === 'entrar' ? undefined : 8}
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
-              />
+              <div className="relative mt-1">
+                <input
+                  className={`${input} pr-20`}
+                  type={verSenha ? 'text' : 'password'}
+                  autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  minLength={modo === 'entrar' ? undefined : 8}
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                />
+                <button type="button" onClick={() => setVerSenha((v) => !v)} className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[12px] font-semibold text-[#2F79B0] cursor-pointer">
+                  {verSenha ? t('Ocultar', 'Hide') : t('Mostrar', 'Show')}
+                </button>
+              </div>
             </label>
           )}
 
           {(modo === 'primeiro' || modo === 'nova-senha') && (
             <label className="block">
               <span className="text-[13px] font-medium text-[#2F5468]">{t("Confirmar senha", "Confirm password")}</span>
-              <input className={`${input} mt-1`} type="password" autoComplete="new-password" required minLength={8} value={senha2} onChange={(e) => setSenha2(e.target.value)} />
+              <input className={`${input} mt-1`} type={verSenha ? 'text' : 'password'} autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required minLength={8} value={senha2} onChange={(e) => setSenha2(e.target.value)} />
             </label>
           )}
 
