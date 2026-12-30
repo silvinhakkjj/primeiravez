@@ -103,7 +103,8 @@ export default function App() {
   // Pop-ups de oferta: aparecem só nas telas de navegação (nunca no meio da leitura ou do treino),
   // trocam de oferta e de chamada a cada vez e param sozinhos quando tudo foi comprado.
   const [popup, setPopup] = useState<{ id: string; variante: number; banner?: boolean } | null>(null);
-  const ofertasEmAberto = OFFERS.filter((o) => !ownedIds.includes(o.id)).map((o) => o.id).join(',');
+  // Só entram nos pop-ups as ofertas que já têm checkout cadastrado (sem link, o botão não teria para onde ir)
+  const ofertasEmAberto = acesso ? OFFERS.filter((o) => !ownedIds.includes(o.id) && linkCompra(acesso, o.id)).map((o) => o.id).join(',') : '';
   useEffect(() => {
     if (!acesso?.logado || acesso.isAdmin || !ofertasEmAberto) {
       setPopup(null);
